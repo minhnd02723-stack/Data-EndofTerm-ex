@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn tập môn Data – Quản lý Dữ liệu Tài chính | 51 câu trắc nghiệm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3F5F8; --card:#FFFFFF; --ink:#0C1B2A; --muted:#5C6B7A;
+  --line:#DDE4EB; --teal:#0B6E6E; --teal-soft:#E3F0EF;
+  --up:#0E9F6E; --up-soft:#E7F6F0; --down:#E0455A; --down-soft:#FCEDEF;
+  --amber:#B97B0C; --radius:14px;
+  --shadow:0 1px 2px rgba(12,27,42,.05), 0 8px 24px rgba(12,27,42,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:'Be Vietnam Pro',system-ui,sans-serif;
+  background:var(--paper); color:var(--ink);
+  min-height:100vh; line-height:1.55;
+  background-image:linear-gradient(rgba(12,27,42,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(12,27,42,.035) 1px,transparent 1px);
+  background-size:32px 32px;
+}
+.mono{font-family:'IBM Plex Mono',monospace}
+.wrap{max-width:780px;margin:0 auto;padding:24px 16px 64px}
+
+/* ---------- header ---------- */
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:15px;letter-spacing:.02em}
+.brand .tick{color:var(--teal)}
+.counter{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted)}
+.counter b{color:var(--ink)}
+
+/* ---------- ticker strip (signature) ---------- */
+.ticker{
+  display:grid;grid-template-columns:repeat(17,1fr);gap:4px;
+  background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:10px;box-shadow:var(--shadow);margin-bottom:18px;
+}
+.tick-cell{
+  height:22px;border-radius:5px;border:1px solid var(--line);
+  background:#EEF2F6;cursor:pointer;position:relative;
+  font-family:'IBM Plex Mono',monospace;font-size:9px;color:transparent;
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .12s ease, background .15s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.tick-cell:hover{transform:translateY(-2px);color:var(--muted)}
+.tick-cell.cur{outline:2px solid var(--ink);outline-offset:1px}
+.tick-cell.ok{background:var(--up);border-color:var(--up)}
+.tick-cell.ok:hover{color:#fff}
+.tick-cell.no{background:var(--down);border-color:var(--down)}
+.tick-cell.no:hover{color:#fff}
+
+/* ---------- card ---------- */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:28px 26px;
+}
+@media(max-width:520px){.card{padding:20px 16px}}
+
+/* ---------- start screen ---------- */
+.start h1{font-size:clamp(26px,5vw,38px);font-weight:800;line-height:1.15;letter-spacing:-.01em;margin:10px 0 6px}
+.start h1 em{font-style:normal;color:var(--teal)}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:600}
+.start .sub{color:var(--muted);font-size:15px;max-width:56ch;margin-bottom:22px}
+.meta-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.chip{
+  font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500;
+  border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--muted);background:#FAFBFC;
+}
+.chip b{color:var(--ink);font-weight:600}
+
+/* ---------- buttons ---------- */
+.btn{
+  font-family:'Be Vietnam Pro',sans-serif;font-weight:600;font-size:15px;
+  border:none;border-radius:10px;padding:13px 22px;cursor:pointer;
+  transition:transform .12s ease, box-shadow .12s ease, background .15s;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(12,27,42,.25)}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-teal:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(11,110,110,.3)}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn-ghost:hover{background:#F0F3F6}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* ---------- question ---------- */
+.q-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.q-num{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:13px;color:var(--muted)}
+.q-num b{color:var(--ink);font-size:20px}
+.lesson-tag{
+  font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;
+  color:var(--teal);background:var(--teal-soft);border-radius:6px;padding:4px 10px;
+  max-width:100%;
+}
+.q-text{font-size:clamp(17px,2.6vw,20px);font-weight:600;line-height:1.45;margin-bottom:20px}
+
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{
+  display:flex;align-items:flex-start;gap:14px;text-align:left;width:100%;
+  background:#FAFBFC;border:1.5px solid var(--line);border-radius:12px;
+  padding:14px 16px;cursor:pointer;font-family:'Be Vietnam Pro',sans-serif;
+  font-size:15px;line-height:1.5;color:var(--ink);
+  transition:border-color .15s, background .15s, transform .1s;
+  -webkit-tap-highlight-color:transparent;
+}
+.opt:hover:not(:disabled){border-color:var(--teal);background:#fff;transform:translateX(3px)}
+.opt:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.opt:disabled{cursor:default}
+.opt .key{
+  font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:13px;flex-shrink:0;
+  width:28px;height:28px;border-radius:8px;border:1.5px solid var(--line);
+  display:flex;align-items:center;justify-content:center;background:#fff;margin-top:1px;
+  transition:all .15s;
+}
+.opt .mark{margin-left:auto;flex-shrink:0;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:13px;align-self:center;white-space:nowrap}
+.opt.correct{border-color:var(--up);background:var(--up-soft)}
+.opt.correct .key{background:var(--up);border-color:var(--up);color:#fff}
+.opt.correct .mark{color:var(--up)}
+.opt.wrong{border-color:var(--down);background:var(--down-soft)}
+.opt.wrong .key{background:var(--down);border-color:var(--down);color:#fff}
+.opt.wrong .mark{color:var(--down)}
+.opt.dim{opacity:.55}
+
+/* ---------- explanation ---------- */
+.explain{
+  margin-top:18px;border-radius:12px;padding:16px 18px;
+  border:1.5px solid;animation:slideIn .3s ease;
+}
+@keyframes slideIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  .explain{animation:none}
+  *{transition:none!important}
+}
+.explain.good{background:var(--up-soft);border-color:var(--up)}
+.explain.bad{background:var(--down-soft);border-color:var(--down)}
+.explain .verdict{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:13px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.explain.good .verdict{color:var(--up)}
+.explain.bad .verdict{color:var(--down)}
+.explain .why{font-size:14.5px;color:var(--ink)}
+.explain .why b{color:var(--teal)}
+.explain .wrong-note{font-size:13.5px;color:var(--muted);margin-top:8px;padding-top:8px;border-top:1px dashed rgba(12,27,42,.15)}
+
+/* ---------- nav ---------- */
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:22px;flex-wrap:wrap}
+.nav .spacer{flex:1}
+.kbd-hint{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);margin-top:14px;text-align:center}
+@media(max-width:520px){.kbd-hint{display:none}}
+
+/* ---------- results ---------- */
+.res-head{text-align:center;padding:8px 0 4px}
+.res-quote{font-family:'IBM Plex Mono',monospace;font-size:clamp(40px,9vw,64px);font-weight:600;letter-spacing:-.02em;line-height:1}
+.res-quote .delta{font-size:clamp(18px,4vw,26px);vertical-align:super}
+.res-quote.up{color:var(--up)} .res-quote.mid{color:var(--amber)} .res-quote.low{color:var(--down)}
+.res-sub{color:var(--muted);font-size:15px;margin-top:8px}
+.res-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:24px 0}
+@media(max-width:520px){.res-stats{grid-template-columns:1fr 1fr 1fr;gap:6px}}
+.stat{background:#FAFBFC;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.stat .v{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:22px}
+.stat .v.g{color:var(--up)} .stat .v.r{color:var(--down)} .stat .v.m{color:var(--muted)}
+.stat .l{font-size:12px;color:var(--muted);margin-top:2px}
+
+.lesson-break{margin:6px 0 26px}
+.lesson-row{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.lesson-row:last-child{border-bottom:none}
+.lesson-row .name{flex:1;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lesson-row .bar{flex:1.2;height:8px;background:#EDF1F5;border-radius:99px;overflow:hidden;min-width:70px}
+.lesson-row .bar i{display:block;height:100%;background:var(--up);border-radius:99px}
+.lesson-row .frac{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);width:52px;text-align:right;flex-shrink:0}
+
+.review-title{font-weight:800;font-size:18px;margin:8px 0 4px}
+.review-sub{font-size:13.5px;color:var(--muted);margin-bottom:14px}
+.filter-row{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.filter-btn{
+  font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500;
+  border:1px solid var(--line);background:#FAFBFC;color:var(--muted);
+  border-radius:999px;padding:6px 14px;cursor:pointer;transition:all .15s;
+}
+.filter-btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+.rev-item{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden;background:#fff}
+.rev-item summary{
+  list-style:none;display:flex;align-items:center;gap:12px;padding:13px 16px;cursor:pointer;
+  font-size:14px;font-weight:500;-webkit-tap-highlight-color:transparent;
+}
+.rev-item summary::-webkit-details-marker{display:none}
+.rev-item summary:hover{background:#FAFBFC}
+.rev-badge{
+  font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:12px;flex-shrink:0;
+  width:52px;text-align:center;border-radius:6px;padding:3px 0;
+}
+.rev-badge.ok{background:var(--up-soft);color:var(--up)}
+.rev-badge.no{background:var(--down-soft);color:var(--down)}
+.rev-badge.skip{background:#EDF1F5;color:var(--muted)}
+.rev-q{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
+.rev-arrow{color:var(--muted);font-size:11px;transition:transform .2s;flex-shrink:0}
+.rev-item[open] .rev-arrow{transform:rotate(90deg)}
+.rev-body{padding:4px 16px 16px;border-top:1px dashed var(--line)}
+.rev-body .full-q{font-weight:600;font-size:14.5px;margin:12px 0}
+.rev-opt{
+  display:flex;gap:10px;font-size:13.5px;padding:8px 12px;border-radius:8px;margin-bottom:6px;
+  border:1px solid transparent;color:var(--muted);
+}
+.rev-opt .k{font-family:'IBM Plex Mono',monospace;font-weight:600;flex-shrink:0}
+.rev-opt.is-correct{background:var(--up-soft);border-color:var(--up);color:var(--ink)}
+.rev-opt.is-correct .k{color:var(--up)}
+.rev-opt.is-wrong{background:var(--down-soft);border-color:var(--down);color:var(--ink)}
+.rev-opt.is-wrong .k{color:var(--down)}
+.rev-explain{font-size:13.5px;background:#FAFBFC;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:8px;color:var(--ink)}
+.rev-explain b{color:var(--teal)}
+
+.res-actions{display:flex;gap:10px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+footer{text-align:center;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);margin-top:28px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><span class="tick">▲</span> DATA<span style="color:var(--muted)">/</span>QUIZ</div>
+    <div class="counter mono" id="hdr-counter"></div>
+  </header>
+
+  <div class="ticker hidden" id="ticker" role="navigation" aria-label="Điều hướng câu hỏi"></div>
+
+  <!-- START -->
+  <div class="card start" id="screen-start">
+    <div class="eyebrow">Ngân hàng – Tài chính · Bộ đề ôn tập</div>
+    <h1>Môn Data — Quản lý <em>Dữ liệu Tài chính</em></h1>
+    <p class="sub">51 câu trắc nghiệm A/B/C/D, mỗi câu một đáp án đúng. Chọn đáp án để biết ngay <b style="color:var(--up)">đúng ▲</b> hay <b style="color:var(--down)">sai ▼</b> kèm giải thích chi tiết. Làm xong sẽ có bảng điểm và phần xem lại toàn bài.</p>
+    <div class="meta-row">
+      <span class="chip"><b>51</b> câu hỏi</span>
+      <span class="chip"><b>7</b> lessons</span>
+      <span class="chip">Lesson 1 → 9</span>
+      <span class="chip">Chấm điểm tức thì</span>
+    </div>
+    <button class="btn btn-primary" id="btn-start" style="font-size:16px;padding:15px 32px">Bắt đầu làm bài →</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="card hidden" id="screen-quiz">
+    <div class="q-head">
+      <div class="q-num mono">CÂU <b id="q-num"></b><span id="q-total"></span></div>
+      <div class="lesson-tag" id="q-lesson"></div>
+    </div>
+    <div class="q-text" id="q-text"></div>
+    <div class="opts" id="q-opts"></div>
+    <div id="q-explain"></div>
+    <div class="nav">
+      <button class="btn btn-ghost" id="btn-prev">← Câu trước</button>
+      <div class="spacer"></div>
+      <button class="btn btn-teal hidden" id="btn-finish">Nộp bài ✓</button>
+      <button class="btn btn-primary" id="btn-next">Câu sau →</button>
+    </div>
+    <div class="kbd-hint">phím tắt: ← → chuyển câu · A B C D hoặc 1 2 3 4 chọn đáp án</div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="card hidden" id="screen-result">
+    <div class="res-head">
+      <div class="eyebrow">Kết quả phiên làm bài</div>
+      <div class="res-quote" id="res-quote"></div>
+      <div class="res-sub" id="res-sub"></div>
+    </div>
+    <div class="res-stats">
+      <div class="stat"><div class="v g" id="st-ok"></div><div class="l">Câu đúng</div></div>
+      <div class="stat"><div class="v r" id="st-no"></div><div class="l">Câu sai</div></div>
+      <div class="stat"><div class="v m" id="st-skip"></div><div class="l">Bỏ trống</div></div>
+    </div>
+    <div class="review-title">Kết quả theo lesson</div>
+    <div class="lesson-break" id="lesson-break"></div>
+    <div class="review-title">Xem lại toàn bài</div>
+    <div class="review-sub">Bấm vào từng câu để xem đáp án bạn chọn, đáp án đúng và giải thích.</div>
+    <div class="filter-row">
+      <button class="filter-btn active" data-f="all">Tất cả</button>
+      <button class="filter-btn" data-f="no">Câu sai</button>
+      <button class="filter-btn" data-f="ok">Câu đúng</button>
+      <button class="filter-btn" data-f="skip">Bỏ trống</button>
+    </div>
+    <div id="review-list"></div>
+    <div class="res-actions">
+      <button class="btn btn-ghost" id="btn-back-quiz">← Quay lại bài làm</button>
+      <button class="btn btn-primary" id="btn-restart">Làm lại từ đầu ↺</button>
+    </div>
+  </div>
+
+  <footer>BỘ ĐỀ ÔN TẬP MÔN DATA · KHỐI NGÀNH NGÂN HÀNG – TÀI CHÍNH · 51 CÂU</footer>
+</div>
+
+<script>
+const QUESTIONS = [{"num": 1, "lesson": "Lesson 1: Introduction to Financial Data", "q": "Trong ngành tài chính, dữ liệu đóng những vai trò nào theo bài giảng?", "correct": "B", "explain": "Dữ liệu trong tài chính vừa là input, vừa là process, vừa là output — khác với sản xuất vật lý tạo ra hàng hóa.", "options": ["Chỉ là công cụ hỗ trợ phụ, ít quan trọng hơn vốn và nhân lực", "Vừa là nguyên liệu đầu vào (raw material), vừa là quy trình xử lý (process), vừa là sản phẩm cuối cùng (product)", "Chỉ là nguyên liệu đầu vào, không liên quan đến quy trình hay sản phẩm", "Chỉ là sản phẩm cuối cùng để bán cho khách hàng"]}, {"num": 2, "lesson": "Lesson 1: Introduction to Financial Data", "q": "Ngành tài chính đã trải qua sự chuyển đổi nào liên quan đến dữ liệu?", "correct": "D", "explain": "Từ chỗ dữ liệu hiếm và đắt đỏ, ngành tài chính hiện nay \"chết ngộp\" trong khối lượng dữ liệu khổng lồ.", "options": ["Từ bùng nổ dữ liệu chuyển về tình trạng khan hiếm dữ liệu", "Không có thay đổi nào đáng kể qua các thời kỳ", "Từ dữ liệu định lượng chuyển hoàn toàn sang dữ liệu định tính", "Từ tình trạng khan hiếm dữ liệu sang bùng nổ dữ liệu (Big Data, \"drowning in data\")"]}, {"num": 3, "lesson": "Lesson 1: Introduction to Financial Data", "q": "Đặc điểm nào đúng với Master Data?", "correct": "D", "explain": "Master Data mang tính tĩnh, ổn định, cung cấp cấu trúc/tham chiếu cho hệ thống, khác với Transactional Data mang tính động.", "options": ["Luôn ở dạng phi cấu trúc (unstructured)", "Chỉ ghi nhận các hoạt động giao dịch phát sinh hằng ngày", "Thay đổi liên tục với tần suất rất cao", "Tĩnh (static), ít thay đổi, đóng vai trò định hình cấu trúc (VD: hồ sơ KYC, điều khoản sản phẩm)"]}, {"num": 4, "lesson": "Lesson 1: Introduction to Financial Data", "q": "Ví dụ nào sau đây là Transactional Data?", "correct": "A", "explain": "Giao dịch chuyển tiền là hoạt động phát sinh, tần suất cao, mang tính động — đúng bản chất Transactional Data.", "options": ["Một giao dịch chuyển tiền giữa hai tài khoản", "Điều khoản lãi suất của sản phẩm vay", "Hồ sơ định danh khách hàng (KYC)", "Lịch giao dịch (trading calendar) của sàn chứng khoán"]}, {"num": 5, "lesson": "Lesson 1: Introduction to Financial Data", "q": "Theo bài giảng, khoảng bao nhiêu phần trăm dữ liệu doanh nghiệp được xem là \"dark data\" (dữ liệu phi cấu trúc)?", "correct": "C", "explain": "Bài giảng nêu rõ khoảng 50% dữ liệu doanh nghiệp là \"dark data\" — tiềm ẩn cả rủi ro lẫn cơ hội.", "options": ["Khoảng 25%", "Khoảng 90%", "Khoảng 50%", "Khoảng 10%"]}, {"num": 6, "lesson": "Lesson 2: Sources of Financial Data & Information Supply Chain", "q": "Các chỉ số như GDP, tỷ lệ lạm phát, hay báo cáo 10-K/10-Q thuộc nguồn dữ liệu nào?", "correct": "A", "explain": "Đây là dữ liệu công khai từ chính phủ, cơ quan quản lý — thường là điểm khởi đầu của chuỗi cung ứng thông tin.", "options": ["Public Internet", "Clients and Counterparties", "Commercial Vendors", "Proprietary Data"]}, {"num": 7, "lesson": "Lesson 2: Sources of Financial Data & Information Supply Chain", "q": "Vai trò chính của các Commercial Vendors (Bloomberg, Reuters,...) là gì?", "correct": "D", "explain": "Commercial vendors là bên thứ ba thu thập, chuẩn hóa và phân phối dữ liệu qua API, nền tảng, terminal.", "options": ["Thay thế vai trò giám sát của cơ quan quản lý nhà nước", "Chỉ cung cấp dịch vụ lưu trữ đám mây, không xử lý dữ liệu", "Chỉ tạo ra dữ liệu độc quyền cho riêng nội bộ công ty", "Tổng hợp (aggregate), chuẩn hóa (standardize) và phân phối (distribute) dữ liệu từ nhiều nguồn"]}, {"num": 8, "lesson": "Lesson 2: Sources of Financial Data & Information Supply Chain", "q": "Loại dữ liệu nào mang lại lợi thế cạnh tranh vì được tạo ra nội bộ và không công khai (VD: mô hình định giá riêng)?", "correct": "B", "explain": "Proprietary Data là dữ liệu nội bộ như báo cáo nghiên cứu, chiến lược giao dịch, mô hình định giá riêng — tạo lợi thế cạnh tranh.", "options": ["Regulatory Filings", "Proprietary Data", "Public Internet", "Commercial Vendor Data"]}, {"num": 9, "lesson": "Lesson 2: Sources of Financial Data & Information Supply Chain", "q": "Bước nào diễn ra ĐẦU TIÊN trong Information Supply Chain?", "correct": "B", "explain": "Sourcing là bước đầu tiên — điểm dữ liệu đi vào hệ thống (thủ công hoặc tự động).", "options": ["Deployment (triển khai)", "Sourcing (thu thập dữ liệu)", "Validation (kiểm tra chất lượng)", "Integration (tích hợp)"]}, {"num": 10, "lesson": "Lesson 2: Sources of Financial Data & Information Supply Chain", "q": "Bước \"Standardization\" trong chuỗi cung ứng thông tin sử dụng các chuẩn nào?", "correct": "C", "explain": "Standardization căn chỉnh dữ liệu theo chuẩn ngành như ISIN (công cụ tài chính), LEI (pháp nhân), ISO (giao dịch, phân loại).", "options": ["KYC, AML, CDD", "GDP, CPI, PMI", "ISIN, LEI, ISO", "HTML, CSS, JSON"]}, {"num": 11, "lesson": "Lesson 2: Sources of Financial Data & Information Supply Chain", "q": "\"Nguyên tắc four-eye\" (double-checking bởi hai người) thường được áp dụng ở bước nào?", "correct": "B", "explain": "Validation kiểm tra tính chính xác, nhất quán dữ liệu, thường dùng four-eye principle để đảm bảo độ tin cậy.", "options": ["Reformatting", "Validation", "Matching", "Sourcing"]}, {"num": 12, "lesson": "Lesson 2: Sources of Financial Data & Information Supply Chain", "q": "Dữ liệu đã được xác thực, sẵn sàng phân phối tới người dùng cuối được gọi là gì?", "correct": "C", "explain": "\"Golden copy\" là bản dữ liệu chuẩn, đã qua validation, được xem là nguồn tin cậy để sử dụng.", "options": ["Dark data", "Raw data", "Golden copy", "Data swamp"]}, {"num": 13, "lesson": "Lesson 2: Sources of Financial Data & Information Supply Chain", "q": "Nguyên nhân chính nào dẫn đến hiện tượng \"Data Swamp\"?", "correct": "B", "explain": "Data Swamp hình thành do thiếu tích hợp, silo phòng ban, nhiều làn sóng tự động hóa rời rạc → dẫn đến \"kiến trúc mì Ý\".", "options": ["Tích hợp tốt giữa các phòng ban và hệ thống", "Thiếu tích hợp dữ liệu và tồn tại các silo phòng ban (\"ốc đảo phòng ban\")", "Chuẩn hóa dữ liệu ngay từ giai đoạn đầu thu thập", "Áp dụng một hệ thống quản trị dữ liệu tập trung, thống nhất"]}, {"num": 14, "lesson": "Lesson 4-5: Data Management Tools and Techniques (P1)", "q": "Trong mô hình các lớp IT Infrastructure, các lớp CÀNG THẤP (hardware, network,...) có đặc điểm gì?", "correct": "C", "explain": "Lớp thấp (hardware, network, data center) cần chuẩn hóa và ổn định; lớp cao gắn với nghiệp vụ và tạo khác biệt cạnh tranh.", "options": ["Càng đặc thù riêng cho từng doanh nghiệp", "Không có vai trò gì đáng kể trong hệ thống", "Được chuẩn hóa cao, cung cấp sự ổn định kỹ thuật", "Tạo ra lợi thế cạnh tranh trực tiếp nhất"]}, {"num": 15, "lesson": "Lesson 4-5: Data Management Tools and Techniques (P1)", "q": "Lớp nào trong IT Infrastructure có khả năng tạo ra lợi thế cạnh tranh CAO NHẤT?", "correct": "C", "explain": "Lớp càng cao (gần nghiệp vụ) càng tạo sự khác biệt và lợi thế cạnh tranh cho doanh nghiệp.", "options": ["Hardware", "Networks", "Business Processes", "Data Centers/Power/Cooling"]}, {"num": 16, "lesson": "Lesson 4-5: Data Management Tools and Techniques (P1)", "q": "\"Metadata\" được định nghĩa như thế nào?", "correct": "B", "explain": "Metadata mô tả ý nghĩa, nguồn, quyền truy cập, kiểu và giá trị hợp lệ của dữ liệu.", "options": ["Dữ liệu chỉ tồn tại tạm thời trong bộ nhớ RAM", "Dữ liệu về dữ liệu (data about data) — mô tả định nghĩa, quyền truy cập, kiểu dữ liệu, giá trị hợp lệ", "Một loại cơ sở dữ liệu NoSQL chuyên biệt", "Dữ liệu bị lỗi cần được xóa bỏ ngay"]}, {"num": 17, "lesson": "Lesson 4-5: Data Management Tools and Techniques (P1)", "q": "Thứ tự đúng của quy trình ETL là gì?", "correct": "D", "explain": "ETL: trích xuất (Extract), biến đổi (Transform), rồi mới nạp (Load) vào hệ thống đích.", "options": ["Extract → Load → Transform", "Transform → Extract → Load", "Load → Transform → Extract", "Extract → Transform → Load"]}, {"num": 18, "lesson": "Lesson 4-5: Data Management Tools and Techniques (P1)", "q": "So với ETL, phương pháp ELT có ưu điểm gì?", "correct": "D", "explain": "ELT (Load rồi mới Transform) nhanh và linh hoạt hơn; ngược lại ETL tiết kiệm lưu trữ và bảo mật hơn cho dữ liệu nhạy cảm.", "options": ["Bảo mật hơn ETL khi xử lý dữ liệu nhạy cảm", "Tốn ít dung lượng lưu trữ hơn ETL", "Luôn transform dữ liệu trước khi đưa vào hệ thống", "Nạp dữ liệu (load) nhanh hơn và linh hoạt hơn, phù hợp cho Data Science"]}, {"num": 19, "lesson": "Lesson 4-5: Data Management Tools and Techniques (P1)", "q": "Mô hình phân phối \"Push\" (proactive) trong quản lý dữ liệu tương đồng với kỹ thuật nào?", "correct": "B", "explain": "Push giống ETL — dữ liệu được đẩy vào kho sẵn; Pull giống ELT — dữ liệu được lấy khi có nhu cầu (\"build to order\").", "options": ["ELT (dữ liệu được lấy khi cần)", "ETL (dữ liệu được đẩy vào và lưu trữ sẵn — \"build to inventory\")", "NoSQL", "Data lake"]}, {"num": 20, "lesson": "Lesson 4-5: Data Management Tools and Techniques (P1)", "q": "Công cụ Data Discovery & Profiling dùng để làm gì?", "correct": "C", "explain": "Data discovery & profiling giúp phát hiện số cột, dữ liệu thiếu, dữ liệu trùng, quan hệ giữa các bảng.", "options": ["Xóa vĩnh viễn dữ liệu không còn sử dụng", "Chỉ dùng để lập báo cáo tài chính định kỳ", "Quét các tập dữ liệu lớn để tìm quan hệ, quy luật ẩn và đánh giá cấu trúc/chất lượng dữ liệu", "Mã hóa toàn bộ dữ liệu để bảo mật tuyệt đối"]}, {"num": 21, "lesson": "Lesson 4-5: Data Management Tools and Techniques (P1)", "q": "Data Cleansing chủ yếu thực hiện công việc nào?", "correct": "D", "explain": "Data cleansing phát hiện lỗi và chuẩn hóa dữ liệu (địa chỉ, tên, danh mục) để đảm bảo tính nhất quán.", "options": ["Tạo ra một bộ dữ liệu hoàn toàn mới, ngẫu nhiên", "Thiết kế lại toàn bộ kiến trúc hạ tầng IT", "Thay thế hoàn toàn vai trò của bộ phận Data Governance", "Tìm lỗi và chuẩn hóa các yếu tố như địa chỉ, tên khách hàng (VD: \"HCM\", \"TP.HCM\" → \"Ho Chi Minh City\")"]}, {"num": 22, "lesson": "Lesson 4-5: Data Management Tools and Techniques (P1)", "q": "Chức năng nào KHÔNG thuộc về Data Governance Tools?", "correct": "A", "explain": "Data Governance Tools tập trung vào định nghĩa, theo dõi, phê duyệt dữ liệu — không thực hiện giao dịch nghiệp vụ trực tiếp.", "options": ["Trực tiếp thực hiện giao dịch mua bán chứng khoán cho khách hàng", "Xây dựng data dictionary", "Định nghĩa, theo dõi các KPI chất lượng dữ liệu", "Theo dõi (tracking) và stewardship"]}, {"num": 23, "lesson": "Lesson 4-5: Data Management Tools and Techniques (P1)", "q": "Theo phần thảo luận trong bài giảng, một tổ chức có thể có Data Management tốt mà KHÔNG cần Data Governance tốt không?", "correct": "A", "explain": "Data Management cần Data Governance làm nền tảng về quy tắc, trách nhiệm để đảm bảo dữ liệu được dùng đúng cách.", "options": ["Không — hệ thống kỹ thuật mạnh vẫn không đảm bảo dữ liệu chính xác, nhất quán, an toàn nếu thiếu Governance", "Có, miễn là doanh nghiệp đầu tư đủ ngân sách công nghệ", "Không liên quan, vì Data Governance chỉ áp dụng riêng cho ngân hàng trung ương", "Có, vì hai khái niệm hoàn toàn tách biệt và không liên quan"]}, {"num": 24, "lesson": "Lesson 4-5: Data Management Tools and Techniques (P1)", "q": "Business Intelligence (BI) hỗ trợ những chức năng nào?", "correct": "A", "explain": "BI hỗ trợ nhiều mức phân tích: báo cáo, phân tích xu hướng, phát hiện mẫu (pattern), và cả profiling dữ liệu mới.", "options": ["Simple reporting, data analysis, pattern detection và data profiling", "Chỉ dùng để lưu trữ dữ liệu thô chưa xử lý", "Chỉ tạo báo cáo đơn giản, không phân tích xu hướng hay hành vi", "Thay thế hoàn toàn vai trò của các công cụ ETL"]}, {"num": 25, "lesson": "Lesson 6: Data Management Tools and Techniques (P2)", "q": "Phương thức phân phối dữ liệu nào dựa trên lịch trình cố định (VD: cập nhật dữ liệu khách hàng mỗi đêm)?", "correct": "A", "explain": "Fixed Delivery Times dựa trên các cutoff định kỳ của quy trình trước đó (VD: cuối ngày, cuối tháng).", "options": ["Fixed Delivery Times", "Event-Based Delivery", "File-Based Delivery", "Streaming Data"]}, {"num": 26, "lesson": "Lesson 6: Data Management Tools and Techniques (P2)", "q": "Phương thức phân phối nào được kích hoạt bởi một sự kiện cụ thể (VD: khách hàng chuyển tiền)?", "correct": "A", "explain": "Event-Based Delivery không cố định về thời gian, được kích hoạt khi có sự kiện xảy ra.", "options": ["Event-Based Delivery", "Streaming Data", "Fixed Delivery Times", "File-Based Delivery"]}, {"num": 27, "lesson": "Lesson 6: Data Management Tools and Techniques (P2)", "q": "Giá cổ phiếu real-time hay tỷ giá ngoại tệ cập nhật liên tục là ví dụ của phương thức nào?", "correct": "B", "explain": "Streaming Data truyền dữ liệu liên tục, thời gian thực — điển hình là giá chứng khoán, tỷ giá.", "options": ["File-Based Delivery", "Streaming Data", "Event-Based Delivery", "Fixed Delivery Times"]}, {"num": 28, "lesson": "Lesson 6: Data Management Tools and Techniques (P2)", "q": "API (Application Programming Interface) cho phép điều gì trong phân phối dữ liệu?", "correct": "B", "explain": "API cho phép hệ thống này gọi trực tiếp dữ liệu/dịch vụ từ hệ thống khác, ví dụ kiểm tra số dư tài khoản.", "options": ["Chỉ dùng để lưu trữ dữ liệu ngoại tuyến", "Một ứng dụng yêu cầu dữ liệu trực tiếp từ một hệ thống khác (VD: app ngân hàng ↔ core banking)", "Thay thế hoàn toàn vai trò của middleware", "Chỉ cho phép truy cập dữ liệu qua trình duyệt web"]}, {"num": 29, "lesson": "Lesson 6: Data Management Tools and Techniques (P2)", "q": "Trường hợp nào là ví dụ của Direct Vendor Access?", "correct": "D", "explain": "Direct access là dùng trực tiếp dữ liệu vendor (VD: Bloomberg Terminal); Indirect access phải qua nhiều bước xử lý nội bộ trước.", "options": ["Dữ liệu được xử lý qua ETL trước khi vào hệ thống rủi ro", "Dữ liệu Bloomberg đi qua kiểm tra chất lượng, chuẩn hóa rồi lưu vào data warehouse", "Dữ liệu được tổng hợp vào báo cáo BI cuối ngày", "Trader dùng Bloomberg Terminal xem giá cổ phiếu real-time để đặt lệnh ngay"]}, {"num": 30, "lesson": "Lesson 6: Data Management Tools and Techniques (P2)", "q": "Vai trò của Middleware trong hệ thống dữ liệu tài chính là gì?", "correct": "D", "explain": "Middleware là lớp trung gian giúp các ứng dụng, hệ thống khác nhau giao tiếp và trao đổi dữ liệu.", "options": ["Là tên gọi khác của Data Warehouse", "Là nơi lưu trữ dữ liệu vĩnh viễn duy nhất của toàn tổ chức", "Chỉ là công cụ tạo báo cáo vào cuối ngày làm việc", "Lớp trung gian kết nối các ứng dụng khác nhau, giúp dữ liệu di chuyển xuyên suốt tổ chức"]}, {"num": 31, "lesson": "Lesson 6: Data Management Tools and Techniques (P2)", "q": "EUDA (End User-Developed Applications) là gì?", "correct": "A", "explain": "EUDA là ứng dụng tự phát do người dùng cuối tạo ra (VD: file Excel/macro) để phục vụ nhu cầu công việc riêng.", "options": ["Ứng dụng hoàn toàn do người dùng cuối (desktop) tự phát triển và kiểm soát (VD: file Excel có macro)", "Hệ thống lõi xử lý giao dịch ngân hàng (core banking system)", "Một loại cơ sở dữ liệu NoSQL chuyên dụng", "Ứng dụng do bộ phận IT trung tâm phát triển và kiểm soát hoàn toàn"]}, {"num": 32, "lesson": "Lesson 6: Data Management Tools and Techniques (P2)", "q": "Rủi ro chính của việc sử dụng EUDA là gì?", "correct": "D", "explain": "EUDA nhanh, linh hoạt, chi phí thấp nhưng rủi ro về giám sát, bảo mật, backup và có thể là điểm lỗi đơn (single point of failure).", "options": ["Không thể tùy chỉnh theo nhu cầu nghiệp vụ cụ thể", "Luôn cần sự phê duyệt của Chief Data Officer trước khi sử dụng", "Chi phí đầu tư ban đầu quá cao", "Thiếu giám sát, bảo mật kém, không có backup/version control chuẩn"]}, {"num": 33, "lesson": "Lesson 7-8: Data Storage Models", "q": "Một Star Schema thường bao gồm những thành phần nào?", "correct": "C", "explain": "Star schema gồm 1 fact table (số liệu đo lường) ở trung tâm, liên kết với các dimension table (thuộc tính mô tả) xung quanh.", "options": ["Một tập hợp gồm các node và edge kết nối với nhau", "Chỉ gồm các dimension table, không có fact table", "Một fact table trung tâm và nhiều dimension table xung quanh", "Nhiều fact table nhưng không có dimension table nào"]}, {"num": 34, "lesson": "Lesson 7-8: Data Storage Models", "q": "Trong RDBMS, thành phần nào xác định duy nhất mỗi bản ghi (record) trong một bảng?", "correct": "D", "explain": "Primary key (khóa chính) đảm bảo mỗi bản ghi trong bảng là duy nhất.", "options": ["Fact table", "Metadata", "Foreign key", "Primary key"]}, {"num": 35, "lesson": "Lesson 7-8: Data Storage Models", "q": "Foreign key trong RDBMS có chức năng gì?", "correct": "A", "explain": "Foreign key (khóa ngoại) tạo liên kết giữa các bảng với nhau trong cơ sở dữ liệu quan hệ.", "options": ["Liên kết một bảng với thông tin ở bảng khác", "Tự động xóa các bản ghi trùng lặp", "Mã hóa toàn bộ dữ liệu để bảo mật", "Xác định duy nhất một bản ghi trong chính bảng đó"]}, {"num": 36, "lesson": "Lesson 7-8: Data Storage Models", "q": "SQL là viết tắt của cụm từ nào?", "correct": "C", "explain": "SQL (Structured Query Language) là cú pháp chuẩn để truy vấn và cập nhật dữ liệu trong RDBMS.", "options": ["Simple Query Logic", "Standard Quality Level", "Structured Query Language", "System Query Layer"]}, {"num": 37, "lesson": "Lesson 7-8: Data Storage Models", "q": "Nguyên tắc ACID nào đảm bảo giao dịch được thực hiện toàn bộ hoặc không thực hiện gì cả?", "correct": "C", "explain": "Atomicity (tính nguyên tử): hệ thống không được ghi nợ tài khoản A mà không ghi có tài khoản B.", "options": ["Durability", "Consistency", "Atomicity", "Isolation"]}, {"num": 38, "lesson": "Lesson 7-8: Data Storage Models", "q": "Nguyên tắc ACID nào đảm bảo một giao dịch đã hoàn tất sẽ không thể bị hoàn tác dù hệ thống gặp sự cố sau đó?", "correct": "A", "explain": "Durability (tính bền vững): khi giao dịch đã được xác nhận, dữ liệu vẫn tồn tại dù hệ thống gặp sự cố sau đó.", "options": ["Durability", "Atomicity", "Consistency", "Isolation"]}, {"num": 39, "lesson": "Lesson 7-8: Data Storage Models", "q": "Mục đích chính của Normalization trong relational database là gì?", "correct": "B", "explain": "Normalization tổ chức lại dữ liệu (VD: tách bảng khách hàng khỏi bảng giao dịch) để giảm trùng lặp, dễ cập nhật hơn.", "options": ["Tăng độ trùng lặp dữ liệu để dễ sao lưu", "Giảm dư thừa dữ liệu (redundancy) và cải thiện tính nhất quán", "Chuyển toàn bộ dữ liệu sang định dạng XML", "Loại bỏ hoàn toàn khái niệm khóa chính và khóa ngoại"]}, {"num": 40, "lesson": "Lesson 7-8: Data Storage Models", "q": "Theo CAP Theorem, một hệ thống phân tán KHÔNG THỂ đồng thời đảm bảo đầy đủ 3 yếu tố nào?", "correct": "B", "explain": "CAP Theorem: hệ thống phân tán không thể đồng thời đạt cả Consistency, Availability và Partition tolerance.", "options": ["Accuracy, Availability, Performance", "Consistency, Availability, Partition tolerance", "Cost, Access, Precision", "Completeness, Accuracy, Timeliness"]}, {"num": 41, "lesson": "Lesson 7-8: Data Storage Models", "q": "Trong mô hình BASE, \"Eventually Consistent\" nghĩa là gì?", "correct": "D", "explain": "VD: đổi ảnh đại diện hiện ngay trên máy mình, bạn bè có thể thấy sau vài giây — cuối cùng ai cũng thấy phiên bản mới.", "options": ["Dữ liệu không bao giờ đạt được tính nhất quán", "Dữ liệu luôn nhất quán ngay lập tức ở mọi node", "Hệ thống sẽ ngừng hoạt động cho đến khi dữ liệu nhất quán", "Dữ liệu có thể chưa nhất quán ngay, nhưng cuối cùng sẽ trở nên nhất quán"]}, {"num": 42, "lesson": "Lesson 7-8: Data Storage Models", "q": "So với RDBMS, cơ sở dữ liệu NoSQL đánh đổi yếu tố nào để lấy tốc độ và khả năng mở rộng?", "correct": "D", "explain": "NoSQL ưu tiên tốc độ, khả năng mở rộng theo chiều ngang và tính khả dụng, đánh đổi bằng việc chấp nhận eventual consistency.", "options": ["Khả năng lưu trữ (Storage capacity)", "Chi phí (Cost)", "Tính bảo mật (Security)", "Tính nhất quán (Consistency)"]}, {"num": 43, "lesson": "Lesson 7-8: Data Storage Models", "q": "Loại NoSQL nào lưu dữ liệu dưới dạng documents (thường JSON/XML), phù hợp lưu tài liệu tài chính phức tạp?", "correct": "C", "explain": "Document database linh hoạt hơn RDBMS, không yêu cầu mọi bản ghi theo cùng cấu trúc — phù hợp lưu key information documents.", "options": ["Key-value store", "Graph database", "Document database", "Column store"]}, {"num": 44, "lesson": "Lesson 7-8: Data Storage Models", "q": "Loại NoSQL nào lưu dữ liệu dưới dạng nodes, edges và properties để mô hình hóa các mối quan hệ?", "correct": "A", "explain": "Graph database biểu diễn thực thể (nodes) và mối quan hệ giữa chúng (edges) — phù hợp phân tích mạng lưới quan hệ phức tạp.", "options": ["Graph database", "Column store", "Key-value store", "Document database"]}, {"num": 45, "lesson": "Lesson 7-8: Data Storage Models", "q": "Sự khác biệt chính giữa Data Warehouse và Data Mart là gì?", "correct": "B", "explain": "Data Warehouse là kho dữ liệu trung tâm quy mô lớn; Data Mart là tập con nhỏ hơn phục vụ một bộ phận cụ thể (VD: risk data mart).", "options": ["Data Warehouse dành riêng cho một phòng ban, Data Mart dùng cho toàn doanh nghiệp", "Data Warehouse mang tính toàn doanh nghiệp, Data Mart tập trung vào một phòng ban/use case cụ thể", "Đây là hai tên gọi khác nhau của cùng một khái niệm", "Data Mart luôn chứa nhiều dữ liệu chi tiết hơn Data Warehouse"]}, {"num": 46, "lesson": "Lesson 9: Data Quality Management", "q": "Data Quality (chất lượng dữ liệu) được định nghĩa như thế nào?", "correct": "D", "explain": "Chất lượng dữ liệu là việc có đúng thông tin, đúng thời điểm, đúng nơi, cho đúng người sử dụng.", "options": ["Chỉ áp dụng riêng cho dữ liệu có cấu trúc (structured data)", "Số lượng dữ liệu thu thập được, càng nhiều càng tốt", "Chỉ liên quan đến tốc độ xử lý dữ liệu của hệ thống", "Mức độ mà thông tin/dữ liệu có thể là nguồn đáng tin cậy cho các mục đích sử dụng cần thiết"]}, {"num": 47, "lesson": "Lesson 9: Data Quality Management", "q": "Khía cạnh chất lượng dữ liệu nào đảm bảo tất cả các trường bắt buộc (mandatory fields) được điền đầy đủ?", "correct": "D", "explain": "Completeness (tính đầy đủ) đảm bảo đủ các trường dữ liệu cần thiết cho một use case cụ thể.", "options": ["Timeliness", "Accuracy", "Consistency", "Completeness"]}, {"num": 48, "lesson": "Lesson 9: Data Quality Management", "q": "\"Plausibility Check\" trong data quality business rules dùng để làm gì?", "correct": "C", "explain": "Plausibility Check (kiểm tra tính hợp lý) phát hiện các giá trị bất thường, VD: tuổi khách hàng = 150, lãi suất vay = 200%/năm.", "options": ["Kiểm tra số dư tài khoản trước khi thực hiện giao dịch", "Kiểm tra trường bắt buộc như coupon rate của trái phiếu", "So sánh biến động giá với độ lệch chuẩn lịch sử hoặc benchmark để phát hiện bất thường", "Mã hóa dữ liệu nhạy cảm của khách hàng"]}, {"num": 49, "lesson": "Lesson 9: Data Quality Management", "q": "DPMO là viết tắt của cụm từ nào, và mục tiêu lý tưởng trong Six Sigma là bao nhiêu?", "correct": "A", "explain": "DPMO đo số lỗi trên 1 triệu cơ hội; Six Sigma đặt mục tiêu lý tưởng khoảng 3.4 lỗi/triệu cơ hội.", "options": ["Defects Per Million Opportunities; mục tiêu khoảng 3.4", "Data Per Million Operations; mục tiêu khoảng 340", "Data Processing Monthly Output; mục tiêu khoảng 34", "Defects Per Minute Output; mục tiêu khoảng 3.4%"]}, {"num": 50, "lesson": "Lesson 9: Data Quality Management", "q": "Data Governance được định nghĩa là gì?", "correct": "C", "explain": "Data Governance là khung quản trị (business-driven) xác định ownership, quy trình và trách nhiệm với dữ liệu.", "options": ["Quy trình sao lưu dữ liệu định kỳ hằng ngày", "Một công cụ phân tích dữ liệu bằng trí tuệ nhân tạo (AI)", "Chức năng do nghiệp vụ dẫn dắt, định nghĩa quyền sở hữu, quy trình thay đổi và trách nhiệm đối với tài sản dữ liệu", "Một loại cơ sở dữ liệu NoSQL chuyên biệt"]}, {"num": 51, "lesson": "Lesson 9: Data Quality Management", "q": "Vai trò nào được bổ nhiệm để biến dữ liệu thành tài sản chiến lược của doanh nghiệp và dẫn dắt các sáng kiến quản trị dữ liệu?", "correct": "C", "explain": "CDO (Chief Data Officer) biến dữ liệu thành tài sản chiến lược, dẫn dắt data governance, đảm bảo tuân thủ và hỗ trợ ra quyết định dựa trên dữ liệu.", "options": ["Business Analyst", "Data Steward", "Chief Data Officer (CDO)", "Data Scientist thông thường"]}];
+const LETTERS = ['A','B','C','D'];
+const N = QUESTIONS.length;
+
+let idx = 0;                       // current question index
+let answers = new Array(N).fill(null); // chosen letter or null
+let finished = false;
+
+const $ = id => document.getElementById(id);
+const scr = {start:$('screen-start'), quiz:$('screen-quiz'), result:$('screen-result')};
+
+function show(name){
+  for (const k in scr) scr[k].classList.toggle('hidden', k!==name);
+  $('ticker').classList.toggle('hidden', name==='start');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ---------- ticker strip ---------- */
+function buildTicker(){
+  const t = $('ticker'); t.innerHTML = '';
+  QUESTIONS.forEach((q,i)=>{
+    const c = document.createElement('button');
+    c.className = 'tick-cell'; c.textContent = i+1;
+    c.setAttribute('aria-label','Câu '+(i+1));
+    c.onclick = ()=>{ idx=i; renderQ(); show('quiz'); };
+    t.appendChild(c);
+  });
+}
+function paintTicker(){
+  [...$('ticker').children].forEach((c,i)=>{
+    c.classList.toggle('cur', i===idx && !scr.quiz.classList.contains('hidden'));
+    c.classList.remove('ok','no');
+    if (answers[i]!==null) c.classList.add(answers[i]===QUESTIONS[i].correct ? 'ok' : 'no');
+  });
+}
+
+/* ---------- header counter ---------- */
+function paintHeader(){
+  const done = answers.filter(a=>a!==null).length;
+  const ok = answers.filter((a,i)=>a===QUESTIONS[i].correct).length;
+  $('hdr-counter').innerHTML = done===0 ? N+' câu'
+    : '<b style="color:var(--up)">▲'+ok+'</b> / <b style="color:var(--down)">▼'+(done-ok)+'</b> · '+done+'/'+N;
+}
+
+/* ---------- render question ---------- */
+function renderQ(){
+  const q = QUESTIONS[idx];
+  $('q-num').textContent = String(q.num).padStart(2,'0');
+  $('q-total').textContent = ' / '+N;
+  $('q-lesson').textContent = q.lesson;
+  $('q-text').textContent = q.q;
+
+  const box = $('q-opts'); box.innerHTML = '';
+  const chosen = answers[idx];
+  q.options.forEach((opt,i)=>{
+    const L = LETTERS[i];
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.innerHTML = '<span class="key">'+L+'</span><span>'+esc(opt)+'</span><span class="mark"></span>';
+    if (chosen===null){
+      b.onclick = ()=>answer(L);
+    } else {
+      b.disabled = true;
+      if (L===q.correct){ b.classList.add('correct'); b.querySelector('.mark').textContent='▲ ĐÚNG'; }
+      else if (L===chosen){ b.classList.add('wrong'); b.querySelector('.mark').textContent='▼ SAI'; }
+      else b.classList.add('dim');
+    }
+    box.appendChild(b);
+  });
+
+  renderExplain();
+  $('btn-prev').disabled = idx===0;
+  $('btn-next').textContent = idx===N-1 ? 'Câu cuối' : 'Câu sau →';
+  $('btn-next').disabled = idx===N-1;
+  const allDone = answers.every(a=>a!==null);
+  $('btn-finish').classList.toggle('hidden', !(allDone || idx===N-1 || finished));
+  $('btn-finish').textContent = finished ? 'Xem kết quả ✓' : (allDone ? 'Nộp bài ✓' : 'Nộp bài ('+answers.filter(a=>a===null).length+' câu trống)');
+  paintTicker(); paintHeader();
+}
+
+function renderExplain(){
+  const q = QUESTIONS[idx], chosen = answers[idx], box = $('q-explain');
+  if (chosen===null){ box.innerHTML=''; return; }
+  const good = chosen===q.correct;
+  let html = '<div class="explain '+(good?'good':'bad')+'">';
+  html += '<div class="verdict">'+(good
+    ? '▲ CHÍNH XÁC — đáp án '+q.correct
+    : '▼ CHƯA ĐÚNG — bạn chọn '+chosen+', đáp án đúng là '+q.correct)+'</div>';
+  html += '<div class="why"><b>Vì sao '+q.correct+' đúng:</b> '+esc(q.explain)+'</div>';
+  if (!good){
+    html += '<div class="wrong-note">Phương án '+chosen+' — “'+esc(q.options[LETTERS.indexOf(chosen)])+'” — không phản ánh đúng nội dung bài giảng như giải thích ở trên.</div>';
+  }
+  html += '</div>';
+  box.innerHTML = html;
+}
+
+function answer(L){
+  if (answers[idx]!==null) return;
+  answers[idx] = L;
+  renderQ();
+}
+
+/* ---------- results ---------- */
+function finish(){
+  finished = true;
+  const ok = answers.filter((a,i)=>a===QUESTIONS[i].correct).length;
+  const done = answers.filter(a=>a!==null).length;
+  const skip = N-done, wrong = done-ok;
+  const pct = Math.round(ok/N*1000)/10;
+
+  const quote = $('res-quote');
+  quote.className = 'res-quote ' + (pct>=80?'up':pct>=50?'mid':'low');
+  quote.innerHTML = ok+'/'+N+' <span class="delta">'+(pct>=50?'▲':'▼')+pct+'%</span>';
+  $('res-sub').textContent = pct>=90 ? 'Xuất sắc — sẵn sàng cho kỳ thi!'
+    : pct>=80 ? 'Rất tốt — chỉ cần rà lại vài câu sai.'
+    : pct>=65 ? 'Khá ổn — xem lại các câu sai bên dưới nhé.'
+    : pct>=50 ? 'Tạm được — nên ôn kỹ lại các lesson còn yếu.'
+    : 'Cần ôn tập thêm — xem giải thích từng câu bên dưới.';
+  $('st-ok').textContent = ok; $('st-no').textContent = wrong; $('st-skip').textContent = skip;
+
+  // per-lesson breakdown
+  const byLesson = {};
+  QUESTIONS.forEach((q,i)=>{
+    (byLesson[q.lesson] ??= {ok:0,total:0});
+    byLesson[q.lesson].total++;
+    if (answers[i]===q.correct) byLesson[q.lesson].ok++;
+  });
+  $('lesson-break').innerHTML = Object.entries(byLesson).map(([name,s])=>
+    '<div class="lesson-row"><span class="name" title="'+esc(name)+'">'+esc(name)+'</span>'+
+    '<span class="bar"><i style="width:'+(s.ok/s.total*100)+'%"></i></span>'+
+    '<span class="frac">'+s.ok+'/'+s.total+'</span></div>'
+  ).join('');
+
+  buildReview('all');
+  show('result');
+  paintTicker();
+}
+
+function buildReview(filter){
+  const list = $('review-list'); list.innerHTML='';
+  QUESTIONS.forEach((q,i)=>{
+    const a = answers[i];
+    const status = a===null ? 'skip' : (a===q.correct ? 'ok' : 'no');
+    if (filter!=='all' && status!==filter) return;
+    const d = document.createElement('details'); d.className='rev-item';
+    if (filter==='no') d.open = true;
+    const badge = status==='ok' ? '<span class="rev-badge ok">▲ '+a+'</span>'
+      : status==='no' ? '<span class="rev-badge no">▼ '+a+'</span>'
+      : '<span class="rev-badge skip">—</span>';
+    let opts = q.options.map((o,j)=>{
+      const L = LETTERS[j];
+      let cls='rev-opt', tag='';
+      if (L===q.correct){ cls+=' is-correct'; tag=' ✓ đáp án đúng'; }
+      else if (L===a){ cls+=' is-wrong'; tag=' ✗ bạn chọn'; }
+      return '<div class="'+cls+'"><span class="k">'+L+'.</span><span>'+esc(o)+'<b style="font-weight:600">'+tag+'</b></span></div>';
+    }).join('');
+    d.innerHTML = '<summary>'+badge+'<span class="rev-q">Câu '+q.num+'. '+esc(q.q)+'</span><span class="rev-arrow">▶</span></summary>'+
+      '<div class="rev-body"><div class="full-q">Câu '+q.num+'. '+esc(q.q)+'</div>'+opts+
+      '<div class="rev-explain"><b>Giải thích:</b> '+esc(q.explain)+'</div></div>';
+    list.appendChild(d);
+  });
+  if (!list.children.length) list.innerHTML = '<div style="color:var(--muted);font-size:14px;padding:12px 4px">Không có câu nào trong nhóm này.</div>';
+}
+
+/* ---------- utils & events ---------- */
+function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+
+$('btn-start').onclick = ()=>{ show('quiz'); renderQ(); };
+$('btn-prev').onclick  = ()=>{ if(idx>0){idx--; renderQ();} };
+$('btn-next').onclick  = ()=>{ if(idx<N-1){idx++; renderQ();} };
+$('btn-finish').onclick= ()=>{
+  if (!finished && answers.some(a=>a===null)){
+    const left = answers.filter(a=>a===null).length;
+    if (!confirm('Bạn còn '+left+' câu chưa trả lời. Nộp bài luôn?')) return;
+  }
+  finish();
+};
+$('btn-restart').onclick = ()=>{
+  answers = new Array(N).fill(null); idx=0; finished=false;
+  renderQ(); show('quiz');
+};
+$('btn-back-quiz').onclick = ()=>{ show('quiz'); renderQ(); };
+
+document.querySelectorAll('.filter-btn').forEach(b=>{
+  b.onclick = ()=>{
+    document.querySelectorAll('.filter-btn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    buildReview(b.dataset.f);
+  };
+});
+
+document.addEventListener('keydown', e=>{
+  if (!scr.quiz.classList.contains('hidden')){
+    if (e.key==='ArrowRight' && idx<N-1){ idx++; renderQ(); }
+    else if (e.key==='ArrowLeft' && idx>0){ idx--; renderQ(); }
+    else {
+      const k = e.key.toUpperCase();
+      const li = LETTERS.indexOf(k)!==-1 ? LETTERS.indexOf(k) : ('1234'.indexOf(e.key));
+      if (li>=0 && li<4 && answers[idx]===null) answer(LETTERS[li]);
+    }
+  }
+});
+
+buildTicker(); paintHeader();
+</script>
+</body>
+</html>
